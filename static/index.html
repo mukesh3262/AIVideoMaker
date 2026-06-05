@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScriptReel — AI Video Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="site-header reveal">
+  <div class="logo">
+    <span class="logo-mark">▶</span>
+    <h1>Script<em>Reel</em></h1>
+  </div>
+  <p class="tagline">script in &nbsp;·&nbsp; video out &nbsp;·&nbsp; 100% free</p>
+</header>
+
+<main>
+  <!-- ============ CREATE ============ -->
+  <section class="panel create-panel reveal" id="create-panel">
+    <div class="panel-label">01 / Create</div>
+    <div id="ffmpeg-warning" class="error-text banner hidden">
+      ffmpeg is not installed — run <code>sudo apt install -y ffmpeg</code> and restart the server.
+    </div>
+    <div id="provider-warning" class="warnings hidden">
+      No image provider configured — images may fail or use placeholders.
+      Get a free Cloudflare Workers AI account at
+      <a href="https://dash.cloudflare.com" target="_blank">dash.cloudflare.com</a>, then set
+      <code>CF_ACCOUNT_ID</code> and <code>CF_API_TOKEN</code> in <code>.env</code> and restart the server.
+    </div>
+
+    <form id="generate-form" novalidate>
+      <div class="field">
+        <label for="script">Your script or story</label>
+        <textarea id="script" rows="7" maxlength="5000"
+          placeholder="Once upon a time, a clever fox lived at the edge of a great forest…"></textarea>
+        <div class="meta-row">
+          <span class="error-text" id="script-error"></span>
+          <span class="char-count" id="char-count">0 / 5000</span>
+        </div>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="style">Visual style</label>
+          <select id="style"></select>
+        </div>
+        <div class="field">
+          <label for="voice">Voice</label>
+          <select id="voice"></select>
+        </div>
+        <div class="field">
+          <label for="aspect">Format</label>
+          <select id="aspect"></select>
+        </div>
+        <div class="field">
+          <label for="bgm">Music</label>
+          <select id="bgm"><option value="">None</option></select>
+        </div>
+        <div class="field">
+          <label for="motion">Motion</label>
+          <select id="motion">
+            <option value="kenburns">Camera motion (fast)</option>
+            <option value="animate">Real animation (slow, beta)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="title">Title <span class="optional">(optional)</span></label>
+        <input type="text" id="title" maxlength="80" placeholder="My first AI video">
+      </div>
+
+      <div class="submit-row">
+        <span class="error-text" id="form-error"></span>
+        <button type="submit" id="generate-btn">
+          <span class="btn-text">Generate video</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ PROGRESS ============ -->
+  <section class="panel progress-panel hidden" id="progress-panel">
+    <div class="panel-label">02 / Rendering</div>
+    <div class="stages" id="stages">
+      <div class="stage" data-stage="planning"><i></i>Plan</div>
+      <div class="stage" data-stage="images"><i></i>Images</div>
+      <div class="stage" data-stage="narration"><i></i>Voice</div>
+      <div class="stage" data-stage="rendering_clips"><i></i>Motion</div>
+      <div class="stage" data-stage="assembling"><i></i>Assemble</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="progress-readout">
+      <span id="progress-message">Starting…</span>
+      <span id="progress-percent">0%</span>
+    </div>
+    <div class="error-text" id="job-error"></div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="panel result-panel hidden" id="result-panel">
+    <div class="panel-label">03 / Your video</div>
+    <div id="result-warnings" class="warnings hidden"></div>
+    <div class="player-wrap">
+      <video id="player" controls playsinline></video>
+    </div>
+    <div class="result-actions">
+      <a id="download-link" class="btn-secondary" download>Download MP4</a>
+      <button id="new-video-btn" class="btn-ghost" type="button">+ Make another</button>
+    </div>
+  </section>
+
+  <!-- ============ HISTORY ============ -->
+  <section class="panel history-panel reveal" id="history-panel">
+    <div class="panel-label">Library</div>
+    <div class="history-grid" id="history-grid">
+      <p class="empty-note" id="history-empty">No videos yet — your creations will appear here.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  Powered by free AI: Pollinations · Edge-TTS · FFmpeg — runs entirely on your machine
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
